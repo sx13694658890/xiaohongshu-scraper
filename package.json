@@ -2,17 +2,44 @@
   "name": "xiaohongshu-scraper",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "puppeteer"
+    ]
+  },
+  "optionalDependencies": {
+    "@tailwindcss/oxide-android-arm64": "4.2.2",
+    "@tailwindcss/oxide-darwin-arm64": "4.2.2",
+    "@tailwindcss/oxide-darwin-x64": "4.2.2",
+    "@tailwindcss/oxide-freebsd-x64": "4.2.2",
+    "@tailwindcss/oxide-linux-arm-gnueabihf": "4.2.2",
+    "@tailwindcss/oxide-linux-arm64-gnu": "4.2.2",
+    "@tailwindcss/oxide-linux-arm64-musl": "4.2.2",
+    "@tailwindcss/oxide-linux-x64-gnu": "4.2.2",
+    "@tailwindcss/oxide-linux-x64-musl": "4.2.2",
+    "@tailwindcss/oxide-wasm32-wasi": "4.2.2",
+    "@tailwindcss/oxide-win32-arm64-msvc": "4.2.2",
+    "@tailwindcss/oxide-win32-x64-msvc": "4.2.2"
+  },
   "scripts": {
+    "postinstall": "node ./scripts/verify-tailwind-oxide.mjs",
+    "puppeteer:install": "pnpm exec puppeteer browsers install chrome",
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scrape:beauty-images": "tsx src/lib/scrape/scrape-beauty-images-save.ts"
   },
   "dependencies": {
-    "next": "15.5.2",
+    "@ant-design/nextjs-registry": "^1.0.2",
+    "antd": "^5.24.0",
+    "next": "16.0.0",
     "puppeteer": "^24.19.0",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -20,9 +47,11 @@
     "@types/node": "^20.19.13",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "baseline-browser-mapping": "^2.10.19",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "tailwindcss": "^4",
+    "tsx": "^4.19.4",
     "typescript": "^5"
   }
 }
